@@ -2,10 +2,15 @@ import { useState } from 'react'
 import gameLogo from './assets/82-0-Logo.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import bball from './assets/bball.png'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+
+  type Screen = 'home' | 'host' | 'join' | 'solo'
+
+  const [screen, setScreen] = useState<Screen>('home')
 
   return (
     <>
@@ -14,41 +19,56 @@ function App() {
           <img src={gameLogo} className="base" width="139.5" height="160" alt="" />
         </div>
         <div>
-          <h1>Can you build a team and go undefeated?</h1>
+          <h1>Can you go 82-0?</h1>
           <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+            Draft a team of historic players and attempt to go undefeated in a simulated season.
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
       </section>
 
       <div className="ticks"></div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
+      <section id="gameSection">
+        <div id="games">
+            <img src={bball} className="base" width="40" height="40" alt="" />
+          <h2>Current Options</h2>
+          <p>More to come</p>
           <ul>
             <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
+              <button
+          type="button"
+          className="gameMode"
+          
+          onClick={() => setScreen('host')}
+        >
+          Host Game
+        </button>
+        <li>
+              <button
+          type="button"
+          className="gameMode"
+          onClick={() => setScreen('join')}
+        >
+          Join Game
+        </button>
+            </li><li>
+              <button
+          type="button"
+          className="gameMode"
+          onClick={() => setScreen('solo')}
+        >
+          Solo Game
+        </button>
+        <li>
+              <button
+          type="button"
+          className="gameMode"
+          onClick={() => setScreen('home')}
+        >
+          Home
+        </button>
             </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
+            </li>
             </li>
           </ul>
         </div>
@@ -57,10 +77,10 @@ function App() {
             <use href="/icons.svg#social-icon"></use>
           </svg>
           <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
+          <p>Check out our social media profiles</p>
           <ul>
             <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
+              <a href="https://github.com/tooshfty" target="_blank">
                 <svg
                   className="button-icon"
                   role="presentation"
@@ -72,7 +92,7 @@ function App() {
               </a>
             </li>
             <li>
-              <a href="https://chat.vite.dev/" target="_blank">
+              <a href="https://discord.com/users/217171597105168384" target="_blank">
                 <svg
                   className="button-icon"
                   role="presentation"
@@ -84,28 +104,9 @@ function App() {
               </a>
             </li>
             <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
             </li>
             <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
+              
             </li>
           </ul>
         </div>
